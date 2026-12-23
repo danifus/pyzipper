@@ -1,11 +1,11 @@
 import struct
 
-from Cryptodome.Protocol.KDF import PBKDF2
-from Cryptodome.Cipher import AES
-from Cryptodome.Hash import HMAC
-from Cryptodome.Hash.SHA1 import SHA1Hash
-from Cryptodome.Util import Counter
-from Cryptodome import Random
+from Crypto.Protocol.KDF import PBKDF2
+from Crypto.Cipher import AES
+from Crypto.Hash import HMAC, SHA1
+from Crypto.Hash.SHA1 import SHA1Hash
+from Crypto.Util import Counter
+from Crypto import Random
 
 from .zipfile import (
     ZIP_BZIP2,
@@ -54,7 +54,8 @@ class AESZipDecrypter(BaseZipDecrypter):
         pwd_verify_length = 2
         pwd_verify = encryption_header[salt_length:]
         dkLen = 2*key_length + pwd_verify_length
-        keymaterial = PBKDF2(pwd, salt, count=1000, dkLen=dkLen)
+        keymaterial = PBKDF2(pwd, salt, count=1000, dkLen=dkLen,
+                             hmac_hash_module=SHA1)
 
         encpwdverify = keymaterial[2*key_length:]
         if encpwdverify != pwd_verify:
@@ -198,7 +199,8 @@ class AESZipEncrypter(BaseZipEncrypter):
         self.salt = Random.new().read(self.salt_length)
         pwd_verify_length = 2
         dkLen = 2 * key_length + pwd_verify_length
-        keymaterial = PBKDF2(pwd, self.salt, count=1000, dkLen=dkLen)
+        keymaterial = PBKDF2(pwd, self.salt, count=1000, dkLen=dkLen,
+                             hmac_hash_module=SHA1)
 
         self.encpwdverify = keymaterial[2*key_length:]
 
