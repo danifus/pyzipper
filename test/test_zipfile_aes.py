@@ -18,11 +18,11 @@ FIXEDTEST_SIZE = 1000
 
 
 try:
-    import Cryptodome
+    import Crypto
 except ImportError:
-    Cryptodome = None
+    Crypto = None
 
-requires_pycrypto = unittest.skipUnless(Cryptodome, 'requires pycryptodomex')
+requires_pycrypto = unittest.skipUnless(Crypto, 'requires pycryptodome')
 
 
 @requires_pycrypto

@@ -1,5 +1,5 @@
-# fixed version of pycryptodomex so pyup bot can send PR's on updates
-pycryptodomex==3.23.0
+# fixed version of pycryptodome so pyup bot can send PR's on updates
+pycryptodome==4.7.0
 
 # testing dependencies
 flake8==7.3.0

@@ -7,7 +7,7 @@ name = "pyzipper"
 dynamic = ["version"]
 requires-python = ">= 3.4"
 dependencies = [
-    'pycryptodomex',
+    'pycryptodome',
 ]
 authors = [
   {name = "Daniel Hillier", email = "daniel.hillier@gmail.com"},
