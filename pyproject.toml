@@ -43,5 +43,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/danifus/pyzipper"
 
+[tool.setuptools]
+packages = ["pyzipper"]
+
 [tool.setuptools.dynamic]
 version = {attr = "pyzipper.__version__.__version__"}
